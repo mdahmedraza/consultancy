@@ -1,0 +1,155 @@
+.story {
+  background: #020617;
+  padding: 120px 6%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ambient glow */
+.story::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at left, rgba(99, 102, 241, 0.22), transparent 55%),
+    radial-gradient(circle at right, rgba(14, 165, 233, 0.18), transparent 50%);
+  pointer-events: none;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 70px;
+  position: relative;
+  z-index: 2;
+}
+
+/* left content */
+.content {
+  max-width: 640px;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #a5b4fc;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 14px;
+}
+
+.content h2 {
+  font-size: 2.9rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.content p {
+  margin-top: 18px;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: #c7d2fe;
+}
+
+/* right visual */
+.visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  padding: 36px 32px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  max-width: 380px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+/* glow hover */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.4),
+    rgba(14, 165, 233, 0.3),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+.card h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 2;
+}
+
+.card p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #e5e7eb;
+  position: relative;
+  z-index: 2;
+}
+
+.card span {
+  display: block;
+  margin-top: 18px;
+  font-size: 0.9rem;
+  color: #a5b4fc;
+  font-weight: 500;
+  position: relative;
+  z-index: 2;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .container {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+
+  .visual {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .story {
+    padding: 100px 5%;
+  }
+
+  .content h2 {
+    font-size: 2.3rem;
+  }
+
+  .content p {
+    font-size: 1rem;
+  }
+
+  .card {
+    padding: 30px 26px;
+  }
+}

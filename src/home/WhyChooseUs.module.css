@@ -1,0 +1,158 @@
+.why {
+  background: #020617;
+  padding: 110px 6%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ambient glow */
+.why::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at left, rgba(99, 102, 241, 0.18), transparent 55%),
+    radial-gradient(circle at right, rgba(14, 165, 233, 0.14), transparent 50%);
+  pointer-events: none;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 60px;
+  position: relative;
+  z-index: 2;
+}
+
+/* LEFT */
+.left {
+  max-width: 520px;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #a5b4fc;
+  margin-bottom: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.left h2 {
+  font-size: 2.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.left p {
+  margin-top: 18px;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: #c7d2fe;
+}
+
+/* RIGHT */
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* card */
+.card {
+  display: flex;
+  gap: 18px;
+  padding: 26px 24px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* gradient hover */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(99, 102, 241, 0.4),
+    rgba(14, 165, 233, 0.35),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card:hover {
+  transform: translateX(10px);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+/* icon */
+.icon {
+  font-size: 26px;
+  color: #a5b4fc;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+}
+
+/* content */
+.card h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #ffffff;
+  position: relative;
+  z-index: 2;
+}
+
+.card p {
+  margin-top: 6px;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: #e5e7eb;
+  position: relative;
+  z-index: 2;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .container {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+  }
+}
+
+@media (max-width: 640px) {
+  .why {
+    padding: 90px 5%;
+  }
+
+  .left h2 {
+    font-size: 2.2rem;
+  }
+
+  .left p {
+    font-size: 1rem;
+  }
+
+  .card {
+    padding: 22px 20px;
+  }
+}

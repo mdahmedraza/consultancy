@@ -1,0 +1,216 @@
+.process {
+  background: #020617;
+  padding: 120px 6%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ambient glow */
+.process::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at top, rgba(99, 102, 241, 0.18), transparent 55%),
+    radial-gradient(circle at bottom, rgba(14, 165, 233, 0.12), transparent 50%);
+  pointer-events: none;
+}
+
+/* header */
+.header {
+  max-width: 760px;
+  margin-bottom: 80px;
+  position: relative;
+  z-index: 2;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #a5b4fc;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.header h2 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.header p {
+  margin-top: 18px;
+  font-size: 1.1rem;
+  color: #c7d2fe;
+  line-height: 1.7;
+}
+
+/* timeline */
+.timeline {
+  position: relative;
+  max-width: 900px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  z-index: 2;
+}
+
+/* vertical line */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 36px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    rgba(99, 102, 241, 0.5),
+    rgba(14, 165, 233, 0.5)
+  );
+  opacity: 0.6;
+}
+
+/* step */
+.step {
+  display: flex;
+  gap: 32px;
+  position: relative;
+}
+
+/* marker */
+.marker {
+  position: relative;
+  width: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.number {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #a5b4fc;
+  margin-bottom: 10px;
+}
+
+.icon {
+  width: 56px;
+  height: 56px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  position: relative;
+  z-index: 2;
+}
+
+/* content card */
+.content {
+  flex: 1;
+  padding: 26px 28px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* hover glow */
+.content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(99, 102, 241, 0.35),
+    rgba(14, 165, 233, 0.3),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.step:hover .content::before {
+  opacity: 1;
+}
+
+.step:hover .content {
+  transform: translateX(10px);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.content h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #ffffff;
+  position: relative;
+  z-index: 2;
+}
+
+.content p {
+  margin-top: 8px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #e5e7eb;
+  position: relative;
+  z-index: 2;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .timeline::before {
+    left: 28px;
+  }
+
+  .marker {
+    width: 56px;
+  }
+
+  .step {
+    gap: 20px;
+  }
+
+  .step:hover .content {
+    transform: translateY(-6px);
+  }
+}
+
+@media (max-width: 600px) {
+  .process {
+    padding: 100px 5%;
+  }
+
+  .header h2 {
+    font-size: 2.2rem;
+  }
+
+  .header p {
+    font-size: 1rem;
+  }
+
+  .timeline::before {
+    left: 24px;
+  }
+
+  .icon {
+    width: 48px;
+    height: 48px;
+    font-size: 18px;
+  }
+
+  .content {
+    padding: 22px 20px;
+  }
+}

@@ -1,0 +1,155 @@
+.experience {
+  background: #020617;
+  padding: 120px 6%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ambient glow */
+.experience::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at left, rgba(99, 102, 241, 0.25), transparent 55%),
+    radial-gradient(circle at right, rgba(14, 165, 233, 0.18), transparent 50%);
+  pointer-events: none;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 70px;
+  position: relative;
+  z-index: 2;
+}
+
+/* content */
+.content {
+  max-width: 640px;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #a5b4fc;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 14px;
+}
+
+.content h2 {
+  font-size: 2.9rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.content p {
+  margin-top: 18px;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: #c7d2fe;
+}
+
+/* stats */
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.card {
+  padding: 32px 28px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* glow hover */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.4),
+    rgba(14, 165, 233, 0.3),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+.icon {
+  font-size: 26px;
+  color: #a5b4fc;
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 2;
+}
+
+.card h3 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #ffffff;
+  position: relative;
+  z-index: 2;
+}
+
+.card p {
+  margin-top: 6px;
+  font-size: 0.95rem;
+  color: #c7d2fe;
+  position: relative;
+  z-index: 2;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .container {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+
+  .stats {
+    flex-direction: row;
+  }
+
+  .card {
+    flex: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .experience {
+    padding: 100px 5%;
+  }
+
+  .content h2 {
+    font-size: 2.3rem;
+  }
+
+  .content p {
+    font-size: 1rem;
+  }
+
+  .stats {
+    flex-direction: column;
+  }
+}
